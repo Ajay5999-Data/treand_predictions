@@ -1,0 +1,352 @@
+
+/* ===============================
+   FASHION AI CHATBOT - PREMIUM UI
+================================ */
+
+.chatbot-container {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99999;
+  font-family: Inter, Arial, sans-serif;
+}
+
+/* Floating button */
+
+.chatbot-toggle {
+  border: none;
+  border-radius: 50px;
+  padding: 15px 24px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(99, 55, 220, 0.35);
+  transition: 0.25s ease;
+}
+
+.chatbot-toggle:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(99, 55, 220, 0.45);
+}
+
+/* Main chat window */
+
+.chatbot-window {
+  position: absolute;
+  right: 0;
+  bottom: 75px;
+  width: 370px;
+  height: 520px;
+  max-height: calc(100vh - 110px);
+  background: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 15px 55px rgba(30, 20, 70, 0.22);
+  border: 1px solid #e9e5f5;
+  animation: chatbotAppear 0.25s ease;
+}
+
+@keyframes chatbotAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+
+.chatbot-header {
+  min-height: 82px;
+  padding: 17px 20px;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chatbot-header h3 {
+  margin: 0 0 7px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.chatbot-header span {
+  font-size: 12px;
+  color: #e9ddff;
+}
+
+.chatbot-header button {
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* Messages area */
+
+.chatbot-messages {
+  flex: 1;
+  padding: 20px 15px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #f8f7fc;
+}
+
+.chatbot-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chatbot-messages::-webkit-scrollbar-thumb {
+  background: #c4b5fd;
+  border-radius: 10px;
+}
+
+/* Individual messages */
+
+.chat-message {
+  max-width: 82%;
+  padding: 12px 15px;
+  font-size: 13px;
+  line-height: 1.6;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+.chat-message.bot {
+  align-self: flex-start;
+  background: white;
+  color: #29213d;
+  border: 1px solid #eee8fa;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 3px 10px rgba(50, 30, 90, 0.04);
+}
+
+.chat-message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* Input area */
+
+.chatbot-input-area {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px;
+  background: white;
+  border-top: 1px solid #eeeaf5;
+}
+
+.chatbot-input-area input {
+  flex: 1;
+  min-width: 0;
+  height: 43px;
+  padding: 0 14px;
+  border: 1px solid #e2dced;
+  border-radius: 12px;
+  outline: none;
+  font-size: 13px;
+  color: #29213d;
+  background: #faf9fc;
+}
+
+.chatbot-input-area input:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.chatbot-input-area button {
+  height: 43px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 12px;
+  background: #7c3aed;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.chatbot-input-area button:hover {
+  background: #5b21b6;
+}
+
+.chatbot-input-area button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 480px) {
+  .chatbot-container {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .chatbot-window {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 82px;
+    width: auto;
+    height: min(520px, calc(100dvh - 110px));
+    max-height: calc(100dvh - 100px);
+  }
+
+  .chatbot-toggle {
+    padding: 13px 20px;
+  }
+}
+
+@'
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #111827, #312e81, #701a75);
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  padding: 38px;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.auth-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.auth-logo span {
+  font-size: 35px;
+}
+
+.auth-logo h1 {
+  font-size: 27px;
+  color: #4f46e5;
+  margin: 0;
+}
+
+.auth-card h2 {
+  text-align: center;
+  color: #1f2937;
+}
+
+.auth-subtitle {
+  text-align: center;
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.auth-card label {
+  display: block;
+  font-weight: 600;
+  color: #374151;
+  margin: 16px 0 7px;
+  font-size: 14px;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  box-sizing: border-box;
+  outline: none;
+  font-size: 14px;
+}
+
+.auth-card input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.auth-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 9px;
+  background: #4f46e5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-button:hover {
+  background: #3730a3;
+}
+
+.auth-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error,
+.auth-success {
+  padding: 11px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.auth-error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.auth-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: 24px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: #4f46e5;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #9ca3af;
+  font-size: 12px;
+}
